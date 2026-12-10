@@ -8,6 +8,7 @@ import {
   readUIConfig,
   writeUIConfig,
 } from "@/modules/ui/config"
+import { log } from "@/terminal/prompts/log"
 import { select } from "@/terminal/prompts/select"
 import { text } from "@/terminal/prompts/text"
 import { isAbsolute, relative } from "path"
@@ -190,6 +191,17 @@ export async function runUiInit({
     projectRoot,
     files: changedFilePaths,
   })
+
+  if (
+    updatedInstalls.some(({ libraryName }) => libraryName === "@hulla/ui") &&
+    !loadedUIConfig.data.installs.some(
+      ({ libraryName }) => libraryName === "@hulla/ui"
+    )
+  ) {
+    log.info(
+      "Using a coding agent? Install the @hulla/ui skill in your app with npx skills add hulladev/skills --skill ui"
+    )
+  }
 
   return commandOk("UI command executed", { changedFilePaths })
 }
