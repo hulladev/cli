@@ -16,6 +16,10 @@ Setup writes `.hulla/hulla.json` and the UI config selected by its `configs.ui` 
 An unconfigured first add can also run setup, but a separate init makes the configuration reviewable
 before copying components. Routine adds need family names and only ambiguous framework selections.
 
+For coding agents, run `npx skills add hulladev/skills --skill ui` from your app directory and
+choose your agent in the installer. Keep the skill with the project so agents can find the guidance
+when building or redesigning screens from the editable component source.
+
 ## `hulla ui list [query…]`
 
 Inspect the selected registry before deciding what to install. `search` and `ls` are aliases for
