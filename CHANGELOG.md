@@ -1,5 +1,11 @@
 # hulla
 
+## 0.5.2
+
+### Patch Changes
+
+- 242335e: Show the optional UI skill install command the first time `hulla ui init` adds `@hulla/ui` to a project.
+
 ## 0.5.1
 
 ### Patch Changes
